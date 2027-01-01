@@ -2,7 +2,7 @@
 
 `universe` is an **engine-agnostic cosmic visualization sandbox**: deterministic Python generators emit JSON scene data, browser previews render that data with Three.js, and a separate **telescope-discovery game prototype** (CLI, static HTML, Godot) wraps the same data.
 
-This project site (`https://sempervent.github.io/universe/`) is prepared on branch `docs-portfolio-wave2-2027`. **Pages deploy is intentionally disabled** until the repository owner enables GitHub Actions publishing (see [GitHub Pages](portfolio/deployment.md)).
+This project site is prepared for `https://sempervent.github.io/universe/`. GitHub Pages publication is currently disabled (see [GitHub Pages](portfolio/deployment.md)).
 
 ## What is scientifically modeled
 
