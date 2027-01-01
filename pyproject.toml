@@ -31,4 +31,5 @@ target-version = "py311"
 dev = [
     "pytest>=8.0",
     "ruff>=0.4",
+    "mkdocs>=1.6.0",
 ]

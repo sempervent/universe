@@ -1,0 +1,5 @@
+slug: lyman-alpha-furnace
+generator: universe generate scene-001
+seed: lyman-alpha-furnace
+artifacts: scene.json, summary.md, preview.html
+preview: self-contained Three.js (jsDelivr CDN); no server API

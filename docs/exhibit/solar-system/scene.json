@@ -1,0 +1,510 @@
+{
+  "id": "solar-system",
+  "name": "Local Solar System",
+  "seed": "local-sky",
+  "redshift": 0.0,
+  "size_mpc": 1.9392e-10,
+  "objects": [
+    {
+      "id": "obs-earth",
+      "name": "Earth Observatory",
+      "type": "observatory",
+      "position_mpc": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "redshift": 0.0,
+      "description": "The player's starting observation point on Earth.",
+      "properties": {
+        "type": "ground_observatory",
+        "altitude_m": 2400
+      },
+      "visual": {
+        "color": "#4488ff",
+        "emissive": false,
+        "opacity": 1.0,
+        "scale": 0.1,
+        "glow": false,
+        "label": "Earth Observatory",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "sun",
+      "name": "Sun",
+      "type": "star",
+      "position_mpc": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "redshift": 0.0,
+      "description": "G2V main-sequence star. The closest star to Earth.",
+      "properties": {
+        "spectral_type": "G2V",
+        "apparent_magnitude": -26.74,
+        "absolute_magnitude": 4.83,
+        "mass_msun": 1.0,
+        "radius_rsun": 1.0,
+        "distance_au": 1.0,
+        "angular_size_arcsec": 1920,
+        "discovery_difficulty": 0
+      },
+      "visual": {
+        "color": "#ffffaa",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 2.0,
+        "glow": true,
+        "label": "Sun",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "moon",
+      "name": "Moon",
+      "type": "moon",
+      "position_mpc": {
+        "x": 1.2034817603032966e-14,
+        "y": 0.0,
+        "z": 3.2247196577885426e-15
+      },
+      "redshift": 0.0,
+      "description": "Earth's natural satellite. ~384,400 km away.",
+      "properties": {
+        "parent": "Earth",
+        "apparent_magnitude": -12.7,
+        "distance_au": 0.00257,
+        "angular_size_arcsec": 1870,
+        "orbital_period_days": 27.3,
+        "discovery_difficulty": 0
+      },
+      "visual": {
+        "color": "#cccccc",
+        "emissive": false,
+        "opacity": 1.0,
+        "scale": 0.5,
+        "glow": false,
+        "label": "Moon",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "planet-mercury",
+      "name": "Mercury",
+      "type": "planet",
+      "position_mpc": {
+        "x": 1.6248160779706733e-12,
+        "y": 0.0,
+        "z": 9.38088e-13
+      },
+      "redshift": 0.0,
+      "description": "Innermost planet. Difficult to observe due to proximity to Sun.",
+      "properties": {
+        "apparent_magnitude": -1.9,
+        "distance_au": 0.387,
+        "angular_size_arcsec": 10,
+        "orbital_period_days": 87.9,
+        "discovery_difficulty": 1
+      },
+      "visual": {
+        "color": "#aaaaaa",
+        "emissive": false,
+        "opacity": 1.0,
+        "scale": 0.30387,
+        "glow": false,
+        "label": "Mercury",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "planet-venus",
+      "name": "Venus",
+      "type": "planet",
+      "position_mpc": {
+        "x": 1.7525520000000004e-12,
+        "y": 0.0,
+        "z": 3.035509106906451e-12
+      },
+      "redshift": 0.0,
+      "description": "Brightest planet. Thick cloud cover.",
+      "properties": {
+        "apparent_magnitude": -4.6,
+        "distance_au": 0.723,
+        "angular_size_arcsec": 60,
+        "orbital_period_days": 224.5,
+        "discovery_difficulty": 0
+      },
+      "visual": {
+        "color": "#eeeecc",
+        "emissive": false,
+        "opacity": 1.0,
+        "scale": 0.30723,
+        "glow": false,
+        "label": "Venus",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "planet-mars",
+      "name": "Mars",
+      "type": "planet",
+      "position_mpc": {
+        "x": -3.6941759999999984e-12,
+        "y": 0.0,
+        "z": 6.398500524101565e-12
+      },
+      "redshift": 0.0,
+      "description": "The red planet. Visible color with naked eye.",
+      "properties": {
+        "apparent_magnitude": -2.9,
+        "distance_au": 1.524,
+        "angular_size_arcsec": 25,
+        "orbital_period_days": 687.2,
+        "discovery_difficulty": 0
+      },
+      "visual": {
+        "color": "#dd6644",
+        "emissive": false,
+        "opacity": 1.0,
+        "scale": 0.31523999999999996,
+        "glow": false,
+        "label": "Mars",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "planet-jupiter",
+      "name": "Jupiter",
+      "type": "planet",
+      "position_mpc": {
+        "x": -2.184474949271683e-11,
+        "y": 0.0,
+        "z": 1.2612072e-11
+      },
+      "redshift": 0.0,
+      "description": "Gas giant. Four Galilean moons visible with binoculars.",
+      "properties": {
+        "apparent_magnitude": -2.9,
+        "distance_au": 5.203,
+        "angular_size_arcsec": 50,
+        "orbital_period_days": 4334.8,
+        "discovery_difficulty": 0
+      },
+      "visual": {
+        "color": "#ddaa77",
+        "emissive": false,
+        "opacity": 1.0,
+        "scale": 0.35203,
+        "glow": false,
+        "label": "Jupiter",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "planet-saturn",
+      "name": "Saturn",
+      "type": "planet",
+      "position_mpc": {
+        "x": -4.6235376000000006e-11,
+        "y": 0.0,
+        "z": 5.6622005225774365e-27
+      },
+      "redshift": 0.0,
+      "description": "Ringed gas giant. Rings visible with small telescope.",
+      "properties": {
+        "apparent_magnitude": 0.5,
+        "distance_au": 9.537,
+        "angular_size_arcsec": 20,
+        "orbital_period_days": 10757.4,
+        "discovery_difficulty": 0
+      },
+      "visual": {
+        "color": "#ddcc88",
+        "emissive": false,
+        "opacity": 1.0,
+        "scale": 0.39537,
+        "glow": false,
+        "label": "Saturn",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "planet-uranus",
+      "name": "Uranus",
+      "type": "planet",
+      "position_mpc": {
+        "x": -8.056904531332615e-11,
+        "y": 0.0,
+        "z": -4.651656000000002e-11
+      },
+      "redshift": 0.0,
+      "description": "Ice giant. Discovered telescopically in 1781.",
+      "properties": {
+        "apparent_magnitude": 5.7,
+        "distance_au": 19.19,
+        "angular_size_arcsec": 4,
+        "orbital_period_days": 30704.5,
+        "discovery_difficulty": 1
+      },
+      "visual": {
+        "color": "#88ccdd",
+        "emissive": false,
+        "opacity": 1.0,
+        "scale": 0.4919,
+        "glow": false,
+        "label": "Uranus",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "planet-neptune",
+      "name": "Neptune",
+      "type": "planet",
+      "position_mpc": {
+        "x": -7.288968000000007e-11,
+        "y": 0.0,
+        "z": -1.2624862910743702e-10
+      },
+      "redshift": 0.0,
+      "description": "Ice giant. Discovered via mathematical prediction in 1846.",
+      "properties": {
+        "apparent_magnitude": 7.8,
+        "distance_au": 30.07,
+        "angular_size_arcsec": 2,
+        "orbital_period_days": 60226.9,
+        "discovery_difficulty": 2
+      },
+      "visual": {
+        "color": "#4466dd",
+        "emissive": false,
+        "opacity": 1.0,
+        "scale": 0.6007,
+        "glow": false,
+        "label": "Neptune",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "moon-io",
+      "name": "Io",
+      "type": "moon",
+      "position_mpc": {
+        "x": -2.2271597226726948e-11,
+        "y": 0.0,
+        "z": 1.184201830361635e-11
+      },
+      "redshift": 0.0,
+      "description": "Volcanic moon of Jupiter.",
+      "properties": {
+        "parent": "Jupiter",
+        "apparent_magnitude": 5.0,
+        "distance_au": 5.203,
+        "angular_size_arcsec": 1.5,
+        "discovery_difficulty": 1
+      },
+      "visual": {
+        "color": "#ccccaa",
+        "emissive": false,
+        "opacity": 1.0,
+        "scale": 0.15,
+        "glow": false,
+        "label": "Io",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "moon-europa",
+      "name": "Europa",
+      "type": "moon",
+      "position_mpc": {
+        "x": -2.1391287296375537e-11,
+        "y": 0.0,
+        "z": 1.3366759829392414e-11
+      },
+      "redshift": 0.0,
+      "description": "Icy moon of Jupiter. Possible subsurface ocean.",
+      "properties": {
+        "parent": "Jupiter",
+        "apparent_magnitude": 5.3,
+        "distance_au": 5.203,
+        "angular_size_arcsec": 1.5,
+        "discovery_difficulty": 1
+      },
+      "visual": {
+        "color": "#ccccaa",
+        "emissive": false,
+        "opacity": 1.0,
+        "scale": 0.15,
+        "glow": false,
+        "label": "Europa",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "moon-ganymede",
+      "name": "Ganymede",
+      "type": "moon",
+      "position_mpc": {
+        "x": -2.267131045019286e-11,
+        "y": 0.0,
+        "z": 1.1057536932052824e-11
+      },
+      "redshift": 0.0,
+      "description": "Largest moon in the solar system.",
+      "properties": {
+        "parent": "Jupiter",
+        "apparent_magnitude": 4.6,
+        "distance_au": 5.203,
+        "angular_size_arcsec": 1.5,
+        "discovery_difficulty": 1
+      },
+      "visual": {
+        "color": "#ccccaa",
+        "emissive": false,
+        "opacity": 1.0,
+        "scale": 0.15,
+        "glow": false,
+        "label": "Ganymede",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "moon-callisto",
+      "name": "Callisto",
+      "type": "moon",
+      "position_mpc": {
+        "x": -2.091176311153882e-11,
+        "y": 0.0,
+        "z": 1.4105162320924221e-11
+      },
+      "redshift": 0.0,
+      "description": "Heavily cratered moon of Jupiter.",
+      "properties": {
+        "parent": "Jupiter",
+        "apparent_magnitude": 5.6,
+        "distance_au": 5.203,
+        "angular_size_arcsec": 1.5,
+        "discovery_difficulty": 1
+      },
+      "visual": {
+        "color": "#ccccaa",
+        "emissive": false,
+        "opacity": 1.0,
+        "scale": 0.15,
+        "glow": false,
+        "label": "Callisto",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "asteroid-ceres",
+      "name": "Ceres",
+      "type": "asteroid",
+      "position_mpc": {
+        "x": -9.495708680282899e-12,
+        "y": 0.0,
+        "z": 9.4957086802829e-12
+      },
+      "redshift": 0.0,
+      "description": "Largest object in the asteroid belt. Dwarf planet.",
+      "properties": {
+        "apparent_magnitude": 6.9,
+        "distance_au": 2.77,
+        "angular_size_arcsec": 0.8,
+        "orbital_period_days": 1681,
+        "discovery_difficulty": 2
+      },
+      "visual": {
+        "color": "#999999",
+        "emissive": false,
+        "opacity": 1.0,
+        "scale": 0.1,
+        "glow": false,
+        "label": "Ceres",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "comet-halley",
+      "name": "Halley's Comet",
+      "type": "comet",
+      "position_mpc": {
+        "x": -1.5852024111651205e-26,
+        "y": 0.0,
+        "z": -8.629440000000001e-11
+      },
+      "redshift": 0.0,
+      "description": "Periodic comet visible every ~75 years. Famous since antiquity.",
+      "properties": {
+        "apparent_magnitude": 3.0,
+        "distance_au": 17.8,
+        "angular_size_arcsec": 5,
+        "orbital_period_days": 27510,
+        "discovery_difficulty": 1
+      },
+      "visual": {
+        "color": "#aaddff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.15,
+        "glow": true,
+        "label": "Halley's Comet",
+        "extras": {}
+      },
+      "relationships": []
+    }
+  ],
+  "nodes": [],
+  "filaments": [],
+  "metadata": {
+    "schema_version": "0.1.0",
+    "generator": "universe",
+    "description": "Simplified solar system scene for the starter game experience. Positions are average orbital distances, not ephemeris-computed.",
+    "scientific_caveats": [
+      "Positions are average distances, not current orbital positions.",
+      "No orbital mechanics or time evolution.",
+      "Angular sizes are representative averages.",
+      "Apparent magnitudes are approximate mean opposition values."
+    ],
+    "scene_class": "solar_system",
+    "recommended_camera_target_object_id": "sun",
+    "recommended_initial_signal_mode": "",
+    "featured_object_ids": [],
+    "teaching_summary": "Local solar system tutorial sky: survey bright planets and moons before deep-field campaigns.",
+    "scale_description": "Distances stored as Mpc (AU \u00d7 conversion); Godot uses a log-radial layout."
+  },
+  "visual_modes": [
+    "beauty",
+    "science",
+    "lyman_alpha",
+    "xray",
+    "radio",
+    "density",
+    "cmb"
+  ],
+  "_units": {
+    "position": "comoving Mpc (cMpc)",
+    "size": "comoving kpc (ckpc) unless noted",
+    "mass": "solar masses (M\u2609)",
+    "luminosity": "erg/s or solar luminosities (L\u2609)",
+    "redshift": "dimensionless z",
+    "coordinate_system": "right-handed Cartesian"
+  }
+}
