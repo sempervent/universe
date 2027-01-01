@@ -68,9 +68,9 @@
       "name": "Moon",
       "type": "moon",
       "position_mpc": {
-        "x": 1.2034817603032966e-14,
+        "x": 1.203481760303e-14,
         "y": 0.0,
-        "z": 3.2247196577885426e-15
+        "z": 3.224719657789e-15
       },
       "redshift": 0.0,
       "description": "Earth's natural satellite. ~384,400 km away.",
@@ -98,7 +98,7 @@
       "name": "Mercury",
       "type": "planet",
       "position_mpc": {
-        "x": 1.6248160779706733e-12,
+        "x": 1.624816077971e-12,
         "y": 0.0,
         "z": 9.38088e-13
       },
@@ -127,9 +127,9 @@
       "name": "Venus",
       "type": "planet",
       "position_mpc": {
-        "x": 1.7525520000000004e-12,
+        "x": 1.752552e-12,
         "y": 0.0,
-        "z": 3.035509106906451e-12
+        "z": 3.035509106906e-12
       },
       "redshift": 0.0,
       "description": "Brightest planet. Thick cloud cover.",
@@ -156,9 +156,9 @@
       "name": "Mars",
       "type": "planet",
       "position_mpc": {
-        "x": -3.6941759999999984e-12,
+        "x": -3.694176e-12,
         "y": 0.0,
-        "z": 6.398500524101565e-12
+        "z": 6.398500524102e-12
       },
       "redshift": 0.0,
       "description": "The red planet. Visible color with naked eye.",
@@ -173,7 +173,7 @@
         "color": "#dd6644",
         "emissive": false,
         "opacity": 1.0,
-        "scale": 0.31523999999999996,
+        "scale": 0.31524,
         "glow": false,
         "label": "Mars",
         "extras": {}
@@ -185,7 +185,7 @@
       "name": "Jupiter",
       "type": "planet",
       "position_mpc": {
-        "x": -2.184474949271683e-11,
+        "x": -2.184474949272e-11,
         "y": 0.0,
         "z": 1.2612072e-11
       },
@@ -214,9 +214,9 @@
       "name": "Saturn",
       "type": "planet",
       "position_mpc": {
-        "x": -4.6235376000000006e-11,
+        "x": -4.6235376e-11,
         "y": 0.0,
-        "z": 5.6622005225774365e-27
+        "z": 5.662200522577e-27
       },
       "redshift": 0.0,
       "description": "Ringed gas giant. Rings visible with small telescope.",
@@ -243,9 +243,9 @@
       "name": "Uranus",
       "type": "planet",
       "position_mpc": {
-        "x": -8.056904531332615e-11,
+        "x": -8.056904531333e-11,
         "y": 0.0,
-        "z": -4.651656000000002e-11
+        "z": -4.651656e-11
       },
       "redshift": 0.0,
       "description": "Ice giant. Discovered telescopically in 1781.",
@@ -272,9 +272,9 @@
       "name": "Neptune",
       "type": "planet",
       "position_mpc": {
-        "x": -7.288968000000007e-11,
+        "x": -7.288968e-11,
         "y": 0.0,
-        "z": -1.2624862910743702e-10
+        "z": -1.262486291074e-10
       },
       "redshift": 0.0,
       "description": "Ice giant. Discovered via mathematical prediction in 1846.",
@@ -301,9 +301,9 @@
       "name": "Io",
       "type": "moon",
       "position_mpc": {
-        "x": -2.2271597226726948e-11,
+        "x": -2.227159722673e-11,
         "y": 0.0,
-        "z": 1.184201830361635e-11
+        "z": 1.184201830362e-11
       },
       "redshift": 0.0,
       "description": "Volcanic moon of Jupiter.",
@@ -330,9 +330,9 @@
       "name": "Europa",
       "type": "moon",
       "position_mpc": {
-        "x": -2.1391287296375537e-11,
+        "x": -2.139128729638e-11,
         "y": 0.0,
-        "z": 1.3366759829392414e-11
+        "z": 1.336675982939e-11
       },
       "redshift": 0.0,
       "description": "Icy moon of Jupiter. Possible subsurface ocean.",
@@ -359,9 +359,9 @@
       "name": "Ganymede",
       "type": "moon",
       "position_mpc": {
-        "x": -2.267131045019286e-11,
+        "x": -2.267131045019e-11,
         "y": 0.0,
-        "z": 1.1057536932052824e-11
+        "z": 1.105753693205e-11
       },
       "redshift": 0.0,
       "description": "Largest moon in the solar system.",
@@ -388,9 +388,9 @@
       "name": "Callisto",
       "type": "moon",
       "position_mpc": {
-        "x": -2.091176311153882e-11,
+        "x": -2.091176311154e-11,
         "y": 0.0,
-        "z": 1.4105162320924221e-11
+        "z": 1.410516232092e-11
       },
       "redshift": 0.0,
       "description": "Heavily cratered moon of Jupiter.",
@@ -417,9 +417,9 @@
       "name": "Ceres",
       "type": "asteroid",
       "position_mpc": {
-        "x": -9.495708680282899e-12,
+        "x": -9.495708680283e-12,
         "y": 0.0,
-        "z": 9.4957086802829e-12
+        "z": 9.495708680283e-12
       },
       "redshift": 0.0,
       "description": "Largest object in the asteroid belt. Dwarf planet.",
@@ -446,9 +446,9 @@
       "name": "Halley's Comet",
       "type": "comet",
       "position_mpc": {
-        "x": -1.5852024111651205e-26,
+        "x": -1.585202411165e-26,
         "y": 0.0,
-        "z": -8.629440000000001e-11
+        "z": -8.62944e-11
       },
       "redshift": 0.0,
       "description": "Periodic comet visible every ~75 years. Famous since antiquity.",
@@ -488,7 +488,7 @@
     "recommended_initial_signal_mode": "",
     "featured_object_ids": [],
     "teaching_summary": "Local solar system tutorial sky: survey bright planets and moons before deep-field campaigns.",
-    "scale_description": "Distances stored as Mpc (AU \u00d7 conversion); Godot uses a log-radial layout."
+    "scale_description": "Distances stored as Mpc (AU × conversion); Godot uses a log-radial layout."
   },
   "visual_modes": [
     "beauty",
@@ -502,8 +502,8 @@
   "_units": {
     "position": "comoving Mpc (cMpc)",
     "size": "comoving kpc (ckpc) unless noted",
-    "mass": "solar masses (M\u2609)",
-    "luminosity": "erg/s or solar luminosities (L\u2609)",
+    "mass": "solar masses (M☉)",
+    "luminosity": "erg/s or solar luminosities (L☉)",
     "redshift": "dimensionless z",
     "coordinate_system": "right-handed Cartesian"
   }

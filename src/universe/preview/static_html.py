@@ -20,11 +20,13 @@ from __future__ import annotations
 
 import json
 
+from universe.export.canonical_json import dumps_canonical
 from universe.models import SceneRegion
 
 
 def render_preview_html(scene: SceneRegion) -> str:
-    scene_json = scene.model_dump_json()
+    scene_payload = json.loads(scene.model_dump_json())
+    scene_json = dumps_canonical(scene_payload, indent=None)
     modes_json = json.dumps(
         scene.visual_modes
         if scene.visual_modes
