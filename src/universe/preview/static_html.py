@@ -20,11 +20,13 @@ from __future__ import annotations
 
 import json
 
+from universe.export.canonical_json import dumps_canonical
 from universe.models import SceneRegion
 
 
 def render_preview_html(scene: SceneRegion) -> str:
-    scene_json = scene.model_dump_json()
+    scene_payload = json.loads(scene.model_dump_json())
+    scene_json = dumps_canonical(scene_payload, indent=None)
     modes_json = json.dumps(
         scene.visual_modes
         if scene.visual_modes
@@ -190,6 +192,70 @@ import {{ OutputPass }} from 'three/addons/postprocessing/OutputPass.js';
 
 const SD = {scene_json};
 
+const AU_TO_MPC = 4.848e-12;
+const IS_SOLAR = ((SD.metadata && SD.metadata.scene_class) === 'solar_system')
+  || SD.id === 'solar-system';
+
+function mpcToAu(p) {{
+  return {{ x: p.x / AU_TO_MPC, y: p.y / AU_TO_MPC, z: p.z / AU_TO_MPC }};
+}}
+
+// Same log-radial AU compression as the Godot scene map.
+function logCompressAu(v) {{
+  const r = Math.hypot(v.x, v.z);
+  if (r < 1e-6) return {{ x: 0, y: 0, z: 0 }};
+  const compressed = Math.log(1.0 + r) * 1.5;
+  const scale = compressed / r;
+  return {{ x: v.x * scale, y: 0, z: v.z * scale }};
+}}
+
+function moonParentObject(obj) {{
+  const parent = obj.properties && obj.properties.parent;
+  if (parent === 'Earth') return SD.objects.find(o => o.id === 'obs-earth') || null;
+  if (parent === 'Jupiter') return SD.objects.find(o => o.id === 'planet-jupiter') || null;
+  return SD.objects.find(o => o.name === parent) || null;
+}}
+
+function displayPosFromMpc(p) {{
+  if (!p) return {{ x: 0, y: 0, z: 0 }};
+  if (!IS_SOLAR) return {{ x: p.x, y: p.y, z: p.z }};
+  return logCompressAu(mpcToAu(p));
+}}
+
+function displayPosForObject(obj) {{
+  const base = displayPosFromMpc(obj.position_mpc);
+  if (!IS_SOLAR || obj.type !== 'moon') return base;
+  const parent = moonParentObject(obj);
+  if (!parent) return base;
+  const par = displayPosFromMpc(parent.position_mpc);
+  const dx = base.x - par.x;
+  const dz = base.z - par.z;
+  const sep = Math.hypot(dx, dz);
+  const minSep = 0.22;
+  if (sep >= minSep) return base;
+  // Display-only offset: honest JSON keeps the true AU separation.
+  let hx = 0, hz = 1;
+  const pr = Math.hypot(par.x, par.z);
+  if (pr > 1e-6) {{
+    hx = -par.z / pr;
+    hz = par.x / pr;
+  }}
+  const slot = (obj.id || '').length % 5;
+  const ang = (slot - 2) * 0.45;
+  const ca = Math.cos(ang), sa = Math.sin(ang);
+  return {{
+    x: par.x + (hx * ca - hz * sa) * minSep,
+    y: 0,
+    z: par.z + (hx * sa + hz * ca) * minSep,
+  }};
+}}
+
+const DISPLAY_POS = {{}};
+function refreshDisplayPositions() {{
+  SD.objects.forEach(o => {{ DISPLAY_POS[o.id] = displayPosForObject(o); }});
+  SD.nodes.forEach(n => {{ DISPLAY_POS[n.id] = displayPosFromMpc(n.position_mpc); }});
+}}
+
 // ── Palettes ──────────────────────────────────────────────────────────
 const PALETTES = {{
   beauty: {{
@@ -239,7 +305,7 @@ const PALETTES = {{
 let curMode = 'beauty';
 let P = PALETTES.beauty;
 
-const TOGGLE_TYPES = [
+const DEEP_SKY_TOGGLE_TYPES = [
   {{ key: 'filament',          label: 'Filaments',         dot: '#2a3a5a' }},
   {{ key: 'cosmic_web_node',   label: 'Nodes',             dot: '#ffaa44' }},
   {{ key: 'galaxy',            label: 'Galaxies',          dot: '#6688ff' }},
@@ -250,6 +316,15 @@ const TOGGLE_TYPES = [
   {{ key: 'void',              label: 'Voids',             dot: '#060620' }},
   {{ key: 'cmb_background',    label: 'CMB',               dot: '#110808' }},
 ];
+const SOLAR_TOGGLE_TYPES = [
+  {{ key: 'star',         label: 'Stars',       dot: '#ffffaa' }},
+  {{ key: 'planet',       label: 'Planets',     dot: '#ddaa77' }},
+  {{ key: 'moon',         label: 'Moons',       dot: '#cccccc' }},
+  {{ key: 'asteroid',     label: 'Asteroids',   dot: '#999999' }},
+  {{ key: 'comet',        label: 'Comets',      dot: '#aaddff' }},
+  {{ key: 'observatory',  label: 'Observatory', dot: '#4488ff' }},
+];
+const TOGGLE_TYPES = IS_SOLAR ? SOLAR_TOGGLE_TYPES : DEEP_SKY_TOGGLE_TYPES;
 const vis = {{}};
 TOGGLE_TYPES.forEach(t => vis[t.key] = true);
 
@@ -270,14 +345,23 @@ document.getElementById('container').appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#05050c');
 
-const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 3000);
-camera.position.set(55, 35, 70);
+const camera = new THREE.PerspectiveCamera(
+  55,
+  window.innerWidth / window.innerHeight,
+  IS_SOLAR ? 0.05 : 0.1,
+  IS_SOLAR ? 200 : 3000
+);
+if (IS_SOLAR) {{
+  camera.position.set(7.2, 4.6, 8.8);
+}} else {{
+  camera.position.set(55, 35, 70);
+}}
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.06;
-controls.minDistance = 3;
-controls.maxDistance = 600;
+controls.minDistance = IS_SOLAR ? 0.6 : 3;
+controls.maxDistance = IS_SOLAR ? 40 : 600;
 controls.autoRotate = false;
 controls.autoRotateSpeed = 0.15;
 
@@ -322,9 +406,9 @@ scene.add(dLight);
 }})();
 
 // ── Coordinate grid ───────────────────────────────────────────────────
-const gridSize = 80;
+const gridSize = IS_SOLAR ? 14 : 80;
 const gridHelper = new THREE.GridHelper(gridSize, 8, 0x111133, 0x0a0a22);
-gridHelper.position.y = -gridSize / 2;
+gridHelper.position.y = IS_SOLAR ? -0.4 : -gridSize / 2;
 gridHelper.material.transparent = true;
 gridHelper.material.opacity = 0.25;
 scene.add(gridHelper);
@@ -339,6 +423,7 @@ const nodeMap = {{}};
 SD.nodes.forEach(n => nodeMap[n.id] = n);
 const objMap = {{}};
 SD.objects.forEach(o => objMap[o.id] = o);
+refreshDisplayPositions();
 
 function clearScene() {{
   meshEntries.forEach(e => scene.remove(e.mesh));
@@ -368,7 +453,8 @@ function buildScene() {{
       transparent: true, opacity: 0.8,
     }});
     const mesh = new THREE.Mesh(geo, mat);
-    mesh.position.set(node.position_mpc.x, node.position_mpc.y, node.position_mpc.z);
+    const np = displayPosFromMpc(node.position_mpc);
+    mesh.position.set(np.x, np.y, np.z);
     scene.add(mesh);
     meshEntries.push({{
       mesh, type: 'cosmic_web_node',
@@ -381,9 +467,14 @@ function buildScene() {{
   SD.filaments.forEach(fil => {{
     const sn = nodeMap[fil.start_node_id], en = nodeMap[fil.end_node_id];
     if (!sn || !en) return;
-    const pts = [new THREE.Vector3(sn.position_mpc.x, sn.position_mpc.y, sn.position_mpc.z)];
-    fil.control_points_mpc.forEach(c => pts.push(new THREE.Vector3(c.x, c.y, c.z)));
-    pts.push(new THREE.Vector3(en.position_mpc.x, en.position_mpc.y, en.position_mpc.z));
+    const snp = displayPosFromMpc(sn.position_mpc);
+    const enp = displayPosFromMpc(en.position_mpc);
+    const pts = [new THREE.Vector3(snp.x, snp.y, snp.z)];
+    fil.control_points_mpc.forEach(c => {{
+      const cp = displayPosFromMpc(c);
+      pts.push(new THREE.Vector3(cp.x, cp.y, cp.z));
+    }});
+    pts.push(new THREE.Vector3(enp.x, enp.y, enp.z));
 
     const curve = new THREE.CatmullRomCurve3(pts);
     const tGeo = new THREE.TubeGeometry(curve, 32, fil.radius_mpc * 0.25, 6, false);
@@ -408,7 +499,7 @@ function buildScene() {{
   // ── Objects ──
   SD.objects.forEach(obj => {{
     const ot = obj.type;
-    const col = P[ot] || '#888';
+    const col = (obj.visual && obj.visual.color) || P[ot] || '#888';
     let mesh;
 
     switch (ot) {{
@@ -559,6 +650,62 @@ function buildScene() {{
         mesh = new THREE.Mesh(geo, mat);
         break;
       }}
+      case 'star': {{
+        const geo = new THREE.SphereGeometry(IS_SOLAR ? 0.28 : 0.5, 24, 24);
+        const mat = new THREE.MeshStandardMaterial({{
+          color: col, emissive: col, emissiveIntensity: 1.6,
+          metalness: 0.1, roughness: 0.35,
+        }});
+        mesh = new THREE.Mesh(geo, mat);
+        break;
+      }}
+      case 'planet': {{
+        const pr = IS_SOLAR ? 0.13 + Math.min(obj.visual.scale || 0.3, 0.6) * 0.08 : 0.35;
+        const geo = new THREE.SphereGeometry(pr, 16, 16);
+        const mat = new THREE.MeshStandardMaterial({{
+          color: col, metalness: 0.15, roughness: 0.55,
+        }});
+        mesh = new THREE.Mesh(geo, mat);
+        if (obj.id === 'planet-saturn') {{
+          const ring = new THREE.Mesh(
+            new THREE.TorusGeometry(pr * 1.7, pr * 0.12, 8, 32),
+            new THREE.MeshStandardMaterial({{
+              color: '#ddcc88', transparent: true, opacity: 0.7, side: THREE.DoubleSide,
+            }})
+          );
+          ring.rotation.x = Math.PI * 0.42;
+          mesh.add(ring);
+        }}
+        break;
+      }}
+      case 'moon': {{
+        const geo = new THREE.SphereGeometry(IS_SOLAR ? 0.065 : 0.2, 12, 12);
+        const mat = new THREE.MeshStandardMaterial({{ color: col, roughness: 0.7 }});
+        mesh = new THREE.Mesh(geo, mat);
+        break;
+      }}
+      case 'asteroid': {{
+        const geo = new THREE.SphereGeometry(IS_SOLAR ? 0.055 : 0.18, 8, 8);
+        const mat = new THREE.MeshStandardMaterial({{ color: col, roughness: 0.9 }});
+        mesh = new THREE.Mesh(geo, mat);
+        break;
+      }}
+      case 'comet': {{
+        const geo = new THREE.SphereGeometry(IS_SOLAR ? 0.07 : 0.2, 10, 10);
+        const mat = new THREE.MeshStandardMaterial({{
+          color: col, emissive: col, emissiveIntensity: 0.7,
+        }});
+        mesh = new THREE.Mesh(geo, mat);
+        break;
+      }}
+      case 'observatory': {{
+        const geo = new THREE.SphereGeometry(IS_SOLAR ? 0.07 : 0.18, 10, 10);
+        const mat = new THREE.MeshStandardMaterial({{
+          color: col, emissive: col, emissiveIntensity: 0.4,
+        }});
+        mesh = new THREE.Mesh(geo, mat);
+        break;
+      }}
       default: {{
         const geo = new THREE.SphereGeometry(0.4, 8, 8);
         const mat = new THREE.MeshStandardMaterial({{ color: col }});
@@ -566,11 +713,8 @@ function buildScene() {{
       }}
     }}
 
-    if (mesh.isGroup) {{
-      mesh.position.set(obj.position_mpc.x, obj.position_mpc.y, obj.position_mpc.z);
-    }} else {{
-      mesh.position.set(obj.position_mpc.x, obj.position_mpc.y, obj.position_mpc.z);
-    }}
+    const dp = DISPLAY_POS[obj.id] || displayPosForObject(obj);
+    mesh.position.set(dp.x, dp.y, dp.z);
     scene.add(mesh);
     meshEntries.push({{ mesh, data: obj, type: ot }});
   }});
@@ -580,16 +724,20 @@ function buildScene() {{
 
 function applyVis() {{
   meshEntries.forEach(e => {{
-    if (e.mesh.isGroup) {{
-      e.mesh.visible = !!vis[e.type];
-    }} else {{
-      e.mesh.visible = !!vis[e.type];
-    }}
+    const shown = vis[e.type] !== false;
+    e.mesh.visible = shown;
   }});
-  filEntries.forEach(e => {{ e.mesh.visible = !!vis['filament']; }});
+  filEntries.forEach(e => {{ e.mesh.visible = vis['filament'] !== false; }});
 }}
 
 buildScene();
+
+if (IS_SOLAR) {{
+  const meta = document.querySelector('.scene-meta');
+  if (meta) {{
+    meta.innerHTML += '<br>display: log-radial AU · scene.json remains cMpc';
+  }}
+}}
 
 // ── Sidebar: Toggles ──────────────────────────────────────────────────
 const togEl = document.getElementById('toggles');
@@ -688,10 +836,11 @@ renderer.domElement.addEventListener('click', (e) => {{
 renderer.domElement.addEventListener('dblclick', (e) => {{
   const entry = hitTest(e);
   if (entry) {{
-    const p = entry.data.position_mpc;
+    const p = DISPLAY_POS[entry.data.id] || displayPosFromMpc(entry.data.position_mpc);
     if (p) {{
+      const dist = IS_SOLAR ? 1.6 : 12;
       controls.target.set(p.x, p.y, p.z);
-      camera.position.set(p.x + 12, p.y + 8, p.z + 12);
+      camera.position.set(p.x + dist, p.y + dist * 0.65, p.z + dist);
       controls.update();
     }}
   }}
@@ -706,14 +855,17 @@ function showRelLines(data) {{
     let targetPos = null;
     const tObj = objMap[r.target_id];
     if (tObj && tObj.position_mpc) {{
-      targetPos = new THREE.Vector3(tObj.position_mpc.x, tObj.position_mpc.y, tObj.position_mpc.z);
+      const tp = DISPLAY_POS[tObj.id] || displayPosFromMpc(tObj.position_mpc);
+      targetPos = new THREE.Vector3(tp.x, tp.y, tp.z);
     }}
     const tNode = nodeMap[r.target_id];
     if (!targetPos && tNode && tNode.position_mpc) {{
-      targetPos = new THREE.Vector3(tNode.position_mpc.x, tNode.position_mpc.y, tNode.position_mpc.z);
+      const tp = DISPLAY_POS[tNode.id] || displayPosFromMpc(tNode.position_mpc);
+      targetPos = new THREE.Vector3(tp.x, tp.y, tp.z);
     }}
     if (!targetPos) return;
-    const from = new THREE.Vector3(data.position_mpc.x, data.position_mpc.y, data.position_mpc.z);
+    const fp = DISPLAY_POS[data.id] || displayPosFromMpc(data.position_mpc);
+    const from = new THREE.Vector3(fp.x, fp.y, fp.z);
     const geo = new THREE.BufferGeometry().setFromPoints([from, targetPos]);
     const mat = new THREE.LineBasicMaterial({{ color: 0x6688ff, transparent: true, opacity: 0.5 }});
     const line = new THREE.Line(geo, mat);
@@ -732,7 +884,13 @@ function showInspector(data) {{
 
   if (data.position_mpc) {{
     const p = data.position_mpc;
-    h += `<div class="prop"><span class="prop-key">position</span><span class="prop-val">(${{p.x.toFixed(2)}}, ${{p.y.toFixed(2)}}, ${{p.z.toFixed(2)}}) cMpc</span></div>`;
+    if (IS_SOLAR) {{
+      const au = Math.hypot(p.x, p.y, p.z) / AU_TO_MPC;
+      h += `<div class="prop"><span class="prop-key">position</span><span class="prop-val">(${{p.x.toExponential(3)}}, ${{p.y.toExponential(3)}}, ${{p.z.toExponential(3)}}) cMpc</span></div>`;
+      h += `<div class="prop"><span class="prop-key">radius</span><span class="prop-val">${{au.toFixed(5)}} AU from origin</span></div>`;
+    }} else {{
+      h += `<div class="prop"><span class="prop-key">position</span><span class="prop-val">(${{p.x.toFixed(2)}}, ${{p.y.toFixed(2)}}, ${{p.z.toFixed(2)}}) cMpc</span></div>`;
+    }}
   }}
   if (data.redshift !== undefined && data.redshift !== null) {{
     h += `<div class="prop"><span class="prop-key">redshift</span><span class="prop-val">z = ${{typeof data.redshift === 'number' ? data.redshift.toFixed(4) : data.redshift}}</span></div>`;
@@ -779,7 +937,8 @@ function showInspector(data) {{
         const tData = tgt.position_mpc ? {{ ...tgt, type: tgt.type || 'cosmic_web_node', name: tgt.name || tgt.id }} : null;
         if (tData) {{
           showInspector(tData);
-          controls.target.set(tData.position_mpc.x, tData.position_mpc.y, tData.position_mpc.z);
+          const tp = DISPLAY_POS[tData.id] || displayPosFromMpc(tData.position_mpc);
+          controls.target.set(tp.x, tp.y, tp.z);
         }}
       }}
     }});

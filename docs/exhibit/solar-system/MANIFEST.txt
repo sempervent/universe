@@ -1,0 +1,5 @@
+slug: solar-system
+generator: universe generate solar-system
+seed: local-sky
+artifacts: scene.json, summary.md, preview.html
+preview: self-contained Three.js (jsDelivr CDN); no server API

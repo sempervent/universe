@@ -1,0 +1,2944 @@
+{
+  "id": "scene-001",
+  "name": "The Lyman-alpha Furnace",
+  "seed": "lyman-alpha-furnace",
+  "redshift": 3.1,
+  "size_mpc": 80.0,
+  "objects": [
+    {
+      "id": "lab-001",
+      "name": "The Furnace",
+      "type": "lyman_alpha_blob",
+      "position_mpc": {
+        "x": -5.195376475783,
+        "y": -1.147900133371,
+        "z": -4.100191866135
+      },
+      "redshift": 3.1,
+      "description": "A luminous Lyman-alpha blob (~300 ckpc across) powered by gas accretion, starburst activity, and possibly AGN feedback in a protocluster core.",
+      "properties": {
+        "diameter_ckpc": 344.0,
+        "lyman_alpha_luminosity_erg_s": "4.9e44",
+        "gas_temperature_K": 19113.0,
+        "embedded_galaxy_count": 8
+      },
+      "visual": {
+        "color": "#44ffaa",
+        "emissive": true,
+        "opacity": 0.35,
+        "scale": 8.0,
+        "glow": true,
+        "label": "The Furnace (LAB)",
+        "extras": {}
+      },
+      "relationships": [
+        {
+          "target_id": "gal-068",
+          "relation": "embeds",
+          "description": "Embedded young galaxy"
+        },
+        {
+          "target_id": "gal-079",
+          "relation": "embeds",
+          "description": "Embedded young galaxy"
+        },
+        {
+          "target_id": "gal-049",
+          "relation": "embeds",
+          "description": "Embedded young galaxy"
+        },
+        {
+          "target_id": "gal-000",
+          "relation": "embeds",
+          "description": "Embedded young galaxy"
+        },
+        {
+          "target_id": "gal-064",
+          "relation": "embeds",
+          "description": "Embedded young galaxy"
+        },
+        {
+          "target_id": "gal-016",
+          "relation": "embeds",
+          "description": "Embedded young galaxy"
+        },
+        {
+          "target_id": "gal-056",
+          "relation": "embeds",
+          "description": "Embedded young galaxy"
+        },
+        {
+          "target_id": "gal-048",
+          "relation": "embeds",
+          "description": "Embedded young galaxy"
+        }
+      ]
+    },
+    {
+      "id": "qso-001",
+      "name": "Lucerna",
+      "type": "quasar",
+      "position_mpc": {
+        "x": -5.538782363686,
+        "y": 0.3301202567252,
+        "z": -1.831260204923
+      },
+      "redshift": 3.1,
+      "description": "High-redshift quasar with relativistic jets, powered by Tenebris.",
+      "properties": {
+        "bolometric_luminosity_erg_s": "2.3e47",
+        "jet_opening_angle_deg": 9.4,
+        "jet_length_ckpc": 100.0,
+        "accretion_rate_msun_yr": 72.78
+      },
+      "visual": {
+        "color": "#ffffff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 1.5,
+        "glow": true,
+        "label": "Lucerna (QSO)",
+        "extras": {
+          "jet_color": "#ff4400",
+          "accretion_disk_color": "#ffaa22"
+        }
+      },
+      "relationships": [
+        {
+          "target_id": "bh-001",
+          "relation": "powered_by",
+          "description": "Accretion onto supermassive black hole Tenebris"
+        }
+      ]
+    },
+    {
+      "id": "bh-001",
+      "name": "Tenebris",
+      "type": "black_hole",
+      "position_mpc": {
+        "x": -5.538782363686,
+        "y": 0.3301202567252,
+        "z": -1.831260204923
+      },
+      "redshift": 3.1,
+      "description": "Supermassive black hole powering the protocluster quasar.",
+      "properties": {
+        "mass_msun": 6980947171.0,
+        "schwarzschild_radius_au": 689019485.8,
+        "spin": 0.152
+      },
+      "visual": {
+        "color": "#000000",
+        "emissive": false,
+        "opacity": 1.0,
+        "scale": 0.5,
+        "glow": false,
+        "label": "Tenebris (SMBH)",
+        "extras": {
+          "lensing_strength": 1.96
+        }
+      },
+      "relationships": [
+        {
+          "target_id": "qso-001",
+          "relation": "powers",
+          "description": "Powers quasar Lucerna via accretion"
+        }
+      ]
+    },
+    {
+      "id": "mag-001",
+      "name": "Pulsar Ignis",
+      "type": "magnetar",
+      "position_mpc": {
+        "x": -4.670488250607,
+        "y": 0.07810356249821,
+        "z": -0.3389233454662
+      },
+      "redshift": 3.1,
+      "description": "A magnetar embedded in a young galaxy — remnant of a massive star.",
+      "properties": {
+        "magnetic_field_gauss": "5.5e15",
+        "period_seconds": 3.56,
+        "age_years": 1232.0
+      },
+      "visual": {
+        "color": "#ff00ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.1,
+        "glow": true,
+        "label": "Pulsar Ignis (Magnetar)",
+        "extras": {}
+      },
+      "relationships": [
+        {
+          "target_id": "gal-068",
+          "relation": "hosted_by",
+          "description": "Embedded in galaxy Quorra-068"
+        }
+      ]
+    },
+    {
+      "id": "cmb-001",
+      "name": "CMB Shell",
+      "type": "cmb_background",
+      "position_mpc": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "redshift": 1100.0,
+      "description": "Cosmic microwave background — last scattering surface at z≈1100.",
+      "properties": {
+        "temperature_K": 731.762195122,
+        "observed_temperature_K": 2.725
+      },
+      "visual": {
+        "color": "#110808",
+        "emissive": false,
+        "opacity": 0.15,
+        "scale": 1000.0,
+        "glow": false,
+        "label": "CMB Background",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "spec-now-anomaly-001",
+      "name": "Causality Shadow",
+      "type": "speculative_anomaly",
+      "position_mpc": {
+        "x": 0.5798044549589,
+        "y": 1.027141673149,
+        "z": -0.9198525425748
+      },
+      "redshift": 3.1,
+      "description": "Speculative now-scope anomaly — fictional placeholder for causality-independent observation. Not a real astrophysical object.",
+      "properties": {
+        "speculative": true,
+        "requires_signal": "speculative_now_signal",
+        "requires_tier": "now_scope"
+      },
+      "visual": {
+        "color": "#ff66ff",
+        "emissive": true,
+        "opacity": 0.85,
+        "scale": 2.5,
+        "glow": false,
+        "label": "Now-Scope Anomaly [SPECULATIVE]",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "void-000",
+      "name": "Void 0",
+      "type": "void",
+      "position_mpc": {
+        "x": -37.17744966857,
+        "y": 27.34477645285,
+        "z": 16.99642022373
+      },
+      "redshift": 3.1,
+      "description": "Low-density void region with minimal galaxy presence.",
+      "properties": {
+        "diameter_mpc": 39.1,
+        "underdensity_delta": -0.87
+      },
+      "visual": {
+        "color": "#000022",
+        "emissive": false,
+        "opacity": 0.08,
+        "scale": 15.0,
+        "glow": false,
+        "label": "Void 0",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "void-001",
+      "name": "Void 1",
+      "type": "void",
+      "position_mpc": {
+        "x": -26.9514817485,
+        "y": -17.09711322018,
+        "z": -13.41141059028
+      },
+      "redshift": 3.1,
+      "description": "Low-density void region with minimal galaxy presence.",
+      "properties": {
+        "diameter_mpc": 38.8,
+        "underdensity_delta": -0.78
+      },
+      "visual": {
+        "color": "#000022",
+        "emissive": false,
+        "opacity": 0.08,
+        "scale": 15.0,
+        "glow": false,
+        "label": "Void 1",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-000",
+      "name": "Aethon-000",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -7.572212863602,
+        "y": -1.120202191505,
+        "z": 0.9087267251972
+      },
+      "redshift": 3.1002224655,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 80808284200.0,
+        "star_formation_rate_msun_yr": 241.7,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.939829776791,
+        "glow": false,
+        "label": "Aethon-000",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-001",
+      "name": "Borealis-001",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -8.828008843065,
+        "y": 4.696369747644,
+        "z": -1.465985815207
+      },
+      "redshift": 3.108946232288,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 3578550659.0,
+        "star_formation_rate_msun_yr": 4.7,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.4588777107627,
+        "glow": false,
+        "label": "Borealis-001",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-002",
+      "name": "Calyx-002",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 25.17223458783,
+        "y": -19.99168614888,
+        "z": 19.38260138577
+      },
+      "redshift": 3.093263667891,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 34360542197.0,
+        "star_formation_rate_msun_yr": 246.8,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.6268345021373,
+        "glow": false,
+        "label": "Calyx-002",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-003",
+      "name": "Dione-003",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 15.7493316181,
+        "y": 22.72044819631,
+        "z": -7.728949584836
+      },
+      "redshift": 3.11236161996,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 845763958.0,
+        "star_formation_rate_msun_yr": 323.1,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.5722741041496,
+        "glow": false,
+        "label": "Dione-003",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-004",
+      "name": "Elara-004",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -4.655442796879,
+        "y": 38.0684874201,
+        "z": 16.25257907664
+      },
+      "redshift": 3.102569474853,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 2896305459.0,
+        "star_formation_rate_msun_yr": 180.7,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.3992748739075,
+        "glow": false,
+        "label": "Elara-004",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-005",
+      "name": "Ferox-005",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 31.41926256139,
+        "y": 10.08657944182,
+        "z": -22.17093677423
+      },
+      "redshift": 3.091794304762,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 55975170308.0,
+        "star_formation_rate_msun_yr": 31.8,
+        "morphology": "compact"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.6249244519559,
+        "glow": false,
+        "label": "Ferox-005",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-006",
+      "name": "Gaius-006",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 12.72545975581,
+        "y": 30.48459738082,
+        "z": -24.43296629201
+      },
+      "redshift": 3.097035452963,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 18782741442.0,
+        "star_formation_rate_msun_yr": 155.0,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.544087118321,
+        "glow": false,
+        "label": "Gaius-006",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-007",
+      "name": "Helios-007",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 19.78216958922,
+        "y": 23.7778090193,
+        "z": -22.31915661885
+      },
+      "redshift": 3.094614799012,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 970626505.0,
+        "star_formation_rate_msun_yr": 20.7,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.6842447649099,
+        "glow": false,
+        "label": "Helios-007",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-008",
+      "name": "Ionis-008",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 2.568295997533,
+        "y": 26.09217793607,
+        "z": 35.67576898759
+      },
+      "redshift": 3.106599527723,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 9918519952.0,
+        "star_formation_rate_msun_yr": 415.8,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.5449546474168,
+        "glow": false,
+        "label": "Ionis-008",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-009",
+      "name": "Juno-009",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -11.20329437538,
+        "y": 2.257078277054,
+        "z": -1.16341250075
+      },
+      "redshift": 3.09554398976,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 44017464451.0,
+        "star_formation_rate_msun_yr": 43.4,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.6292332134314,
+        "glow": false,
+        "label": "Juno-009",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-010",
+      "name": "Kaelen-010",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 2.866444532685,
+        "y": 7.00601128563,
+        "z": -0.41868271807
+      },
+      "redshift": 3.101397121881,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 91185620932.0,
+        "star_formation_rate_msun_yr": 389.5,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.9472559760758,
+        "glow": false,
+        "label": "Kaelen-010",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-011",
+      "name": "Lyra-011",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 21.9963747885,
+        "y": 32.18536794986,
+        "z": -20.53320251141
+      },
+      "redshift": 3.096108444063,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 4203135305.0,
+        "star_formation_rate_msun_yr": 16.0,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.4961782167696,
+        "glow": false,
+        "label": "Lyra-011",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-012",
+      "name": "Mira-012",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -9.092875565443,
+        "y": 29.484420993,
+        "z": 28.34959332682
+      },
+      "redshift": 3.100139784529,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 1284428880.0,
+        "star_formation_rate_msun_yr": 220.8,
+        "morphology": "compact"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.8384596197347,
+        "glow": false,
+        "label": "Mira-012",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-013",
+      "name": "Nyx-013",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -6.860468635341,
+        "y": 34.44476502959,
+        "z": 20.73282660557
+      },
+      "redshift": 3.109845383701,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 33366630577.0,
+        "star_formation_rate_msun_yr": 993.9,
+        "morphology": "compact"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.3655106581178,
+        "glow": false,
+        "label": "Nyx-013",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-014",
+      "name": "Oriel-014",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 31.84834770936,
+        "y": 11.52156467478,
+        "z": -23.98552360919
+      },
+      "redshift": 3.093984809342,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 2408197215.0,
+        "star_formation_rate_msun_yr": 327.3,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.97769067001,
+        "glow": false,
+        "label": "Oriel-014",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-015",
+      "name": "Pallas-015",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -6.90483542338,
+        "y": 30.36695056393,
+        "z": 27.7003237048
+      },
+      "redshift": 3.111880399565,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 49928994348.0,
+        "star_formation_rate_msun_yr": 24.8,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.4075725963784,
+        "glow": false,
+        "label": "Pallas-015",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-016",
+      "name": "Quorra-016",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -6.398130379959,
+        "y": -0.8110610453169,
+        "z": 2.028059856332
+      },
+      "redshift": 3.087471327266,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 2163611196.0,
+        "star_formation_rate_msun_yr": 5.2,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.7858021278231,
+        "glow": false,
+        "label": "Quorra-016",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-017",
+      "name": "Rhea-017",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -12.30158980599,
+        "y": -5.192626686215,
+        "z": 8.554867841064
+      },
+      "redshift": 3.123585639153,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 817440109.0,
+        "star_formation_rate_msun_yr": 11.4,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.4543484541047,
+        "glow": false,
+        "label": "Rhea-017",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-018",
+      "name": "Selene-018",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 30.31133556978,
+        "y": 10.12404303968,
+        "z": -21.49435367647
+      },
+      "redshift": 3.103091636065,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 4192747084.0,
+        "star_formation_rate_msun_yr": 3.3,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.4134852199269,
+        "glow": false,
+        "label": "Selene-018",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-019",
+      "name": "Theron-019",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -6.891695028955,
+        "y": 34.59336014831,
+        "z": 23.84627770646
+      },
+      "redshift": 3.089818417797,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 3934413419.0,
+        "star_formation_rate_msun_yr": 41.5,
+        "morphology": "compact"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.4038232916964,
+        "glow": false,
+        "label": "Theron-019",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-020",
+      "name": "Umbra-020",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -0.9870876782705,
+        "y": 35.7578591088,
+        "z": 12.65862121154
+      },
+      "redshift": 3.10464598606,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 775303223.0,
+        "star_formation_rate_msun_yr": 460.2,
+        "morphology": "compact"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.8664751200958,
+        "glow": false,
+        "label": "Umbra-020",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-021",
+      "name": "Vesta-021",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -6.411310856464,
+        "y": -2.503557729688,
+        "z": 2.86489028905
+      },
+      "redshift": 3.090464939381,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 84764624098.0,
+        "star_formation_rate_msun_yr": 8.0,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.5883492060176,
+        "glow": false,
+        "label": "Vesta-021",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-022",
+      "name": "Wren-022",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 25.62799581494,
+        "y": -17.94055118251,
+        "z": 26.54392091668
+      },
+      "redshift": 3.101793917407,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 16162878525.0,
+        "star_formation_rate_msun_yr": 12.3,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.5718209505073,
+        "glow": false,
+        "label": "Wren-022",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-023",
+      "name": "Xanthe-023",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 22.16842203226,
+        "y": 21.14646107718,
+        "z": -23.47666026906
+      },
+      "redshift": 3.106487129784,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 1178787552.0,
+        "star_formation_rate_msun_yr": 3.5,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.4454518247872,
+        "glow": false,
+        "label": "Xanthe-023",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-024",
+      "name": "Yara-024",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 27.67927722974,
+        "y": -15.11558807309,
+        "z": 27.92571611267
+      },
+      "redshift": 3.081519029653,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 11979711464.0,
+        "star_formation_rate_msun_yr": 112.3,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.852088275432,
+        "glow": false,
+        "label": "Yara-024",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-025",
+      "name": "Zephyr-025",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -9.185583836479,
+        "y": 29.63671908327,
+        "z": 26.27807049732
+      },
+      "redshift": 3.107562177606,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 2943728737.0,
+        "star_formation_rate_msun_yr": 113.9,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.5262749104559,
+        "glow": false,
+        "label": "Zephyr-025",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-026",
+      "name": "Aethon-026",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -1.013447968743,
+        "y": 37.14761660806,
+        "z": 17.70022736632
+      },
+      "redshift": 3.114467837665,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 115803913386.0,
+        "star_formation_rate_msun_yr": 455.9,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.73899153268,
+        "glow": false,
+        "label": "Aethon-026",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-027",
+      "name": "Borealis-027",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -8.393828449595,
+        "y": 33.72235850678,
+        "z": 23.2135470465
+      },
+      "redshift": 3.103239191329,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 1482360041.0,
+        "star_formation_rate_msun_yr": 74.3,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.9532520958937,
+        "glow": false,
+        "label": "Borealis-027",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-028",
+      "name": "Calyx-028",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 19.74719533829,
+        "y": 24.47912306521,
+        "z": -12.74887039666
+      },
+      "redshift": 3.094103606463,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 46906460585.0,
+        "star_formation_rate_msun_yr": 3.5,
+        "morphology": "compact"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.9693325659717,
+        "glow": false,
+        "label": "Calyx-028",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-029",
+      "name": "Dione-029",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -15.3375561013,
+        "y": -10.4223134677,
+        "z": 21.97681136339
+      },
+      "redshift": 3.092017915866,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 777880136.0,
+        "star_formation_rate_msun_yr": 5.3,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.6937377291829,
+        "glow": false,
+        "label": "Dione-029",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-030",
+      "name": "Elara-030",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -7.979477120584,
+        "y": 0.1079491538647,
+        "z": -7.724633240429
+      },
+      "redshift": 3.094900014998,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 1581262838.0,
+        "star_formation_rate_msun_yr": 69.7,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.5995816942918,
+        "glow": false,
+        "label": "Elara-030",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-031",
+      "name": "Ferox-031",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -6.788903724878,
+        "y": 28.50224614166,
+        "z": 29.69024951638
+      },
+      "redshift": 3.098439093177,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 5124853534.0,
+        "star_formation_rate_msun_yr": 19.9,
+        "morphology": "compact"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.461407585622,
+        "glow": false,
+        "label": "Ferox-031",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-032",
+      "name": "Gaius-032",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 26.02087560167,
+        "y": -17.39520650768,
+        "z": 24.30895901989
+      },
+      "redshift": 3.075628069806,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 67457103415.0,
+        "star_formation_rate_msun_yr": 8.3,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.776605147188,
+        "glow": false,
+        "label": "Gaius-032",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-033",
+      "name": "Helios-033",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 3.773479389656,
+        "y": 33.15230082028,
+        "z": 26.76561968417
+      },
+      "redshift": 3.100836716191,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 22533236793.0,
+        "star_formation_rate_msun_yr": 130.4,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.5516731653612,
+        "glow": false,
+        "label": "Helios-033",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-034",
+      "name": "Ionis-034",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 6.879945406495,
+        "y": 32.70211176223,
+        "z": 23.48851809083
+      },
+      "redshift": 3.106725152516,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 185717697767.0,
+        "star_formation_rate_msun_yr": 77.3,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.6050075205058,
+        "glow": false,
+        "label": "Ionis-034",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-035",
+      "name": "Juno-035",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 12.69052047441,
+        "y": 28.16959825197,
+        "z": -21.86115436029
+      },
+      "redshift": 3.100871016906,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 172921866811.0,
+        "star_formation_rate_msun_yr": 487.6,
+        "morphology": "compact"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.7422683072637,
+        "glow": false,
+        "label": "Juno-035",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-036",
+      "name": "Kaelen-036",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 12.1591155381,
+        "y": 23.81827693458,
+        "z": -15.62246450861
+      },
+      "redshift": 3.107892178332,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 377542028.0,
+        "star_formation_rate_msun_yr": 29.2,
+        "morphology": "compact"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.7896457280378,
+        "glow": false,
+        "label": "Kaelen-036",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-037",
+      "name": "Lyra-037",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 8.8467861701,
+        "y": 28.9457836796,
+        "z": -21.41312074582
+      },
+      "redshift": 3.096682752426,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 368942824.0,
+        "star_formation_rate_msun_yr": 250.9,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.7789889829646,
+        "glow": false,
+        "label": "Lyra-037",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-038",
+      "name": "Mira-038",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -1.506081548101,
+        "y": 38.57909751546,
+        "z": 18.23224770481
+      },
+      "redshift": 3.091440485094,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 18481617856.0,
+        "star_formation_rate_msun_yr": 311.0,
+        "morphology": "compact"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.6166457066625,
+        "glow": false,
+        "label": "Mira-038",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-039",
+      "name": "Nyx-039",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -4.308950914335,
+        "y": 32.10154766071,
+        "z": 26.94579212644
+      },
+      "redshift": 3.084278678778,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 63075601777.0,
+        "star_formation_rate_msun_yr": 4.7,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.5433910626814,
+        "glow": false,
+        "label": "Nyx-039",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-040",
+      "name": "Oriel-040",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 19.99663135005,
+        "y": 28.53614231772,
+        "z": -14.66146576619
+      },
+      "redshift": 3.098248339925,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 7241162973.0,
+        "star_formation_rate_msun_yr": 326.8,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.8335287696438,
+        "glow": false,
+        "label": "Oriel-040",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-041",
+      "name": "Pallas-041",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 5.084877324725,
+        "y": 26.49719222486,
+        "z": 7.107817610107
+      },
+      "redshift": 3.098074828917,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 529653880.0,
+        "star_formation_rate_msun_yr": 434.6,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.8595105981366,
+        "glow": false,
+        "label": "Pallas-041",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-042",
+      "name": "Quorra-042",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -4.790169744719,
+        "y": 35.36256785064,
+        "z": 20.35472149386
+      },
+      "redshift": 3.088499219149,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 6746218455.0,
+        "star_formation_rate_msun_yr": 24.3,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.349005755949,
+        "glow": false,
+        "label": "Quorra-042",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-043",
+      "name": "Rhea-043",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 21.49279365524,
+        "y": 30.12390790351,
+        "z": -19.74720965076
+      },
+      "redshift": 3.10454009636,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 681279017.0,
+        "star_formation_rate_msun_yr": 8.4,
+        "morphology": "compact"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.5853439789056,
+        "glow": false,
+        "label": "Rhea-043",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-044",
+      "name": "Selene-044",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 10.58259309182,
+        "y": 26.50741959397,
+        "z": -14.98781405248
+      },
+      "redshift": 3.098670469027,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 1294070338.0,
+        "star_formation_rate_msun_yr": 4.2,
+        "morphology": "compact"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.9395910060815,
+        "glow": false,
+        "label": "Selene-044",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-045",
+      "name": "Theron-045",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -9.823143874763,
+        "y": 4.078444500828,
+        "z": -3.991211624384
+      },
+      "redshift": 3.092428864975,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 123506153761.0,
+        "star_formation_rate_msun_yr": 38.3,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.5894109508378,
+        "glow": false,
+        "label": "Theron-045",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-046",
+      "name": "Umbra-046",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 18.00006270708,
+        "y": 24.98481374954,
+        "z": -23.97590585718
+      },
+      "redshift": 3.096742302082,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 107311613430.0,
+        "star_formation_rate_msun_yr": 163.6,
+        "morphology": "compact"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.6554068091822,
+        "glow": false,
+        "label": "Umbra-046",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-047",
+      "name": "Vesta-047",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 3.279131947857,
+        "y": 10.10678800267,
+        "z": -0.3228046369772
+      },
+      "redshift": 3.118882713328,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 4828434525.0,
+        "star_formation_rate_msun_yr": 119.9,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.731452929578,
+        "glow": false,
+        "label": "Vesta-047",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-048",
+      "name": "Wren-048",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -4.748575925838,
+        "y": 4.590585912245,
+        "z": 0.2452724616608
+      },
+      "redshift": 3.106579961761,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 7647699656.0,
+        "star_formation_rate_msun_yr": 56.2,
+        "morphology": "compact"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.3847102354522,
+        "glow": false,
+        "label": "Wren-048",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-049",
+      "name": "Xanthe-049",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -4.768257075077,
+        "y": -2.31083207674,
+        "z": -1.817989427175
+      },
+      "redshift": 3.097443877666,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 81059383179.0,
+        "star_formation_rate_msun_yr": 800.5,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.8439806342991,
+        "glow": false,
+        "label": "Xanthe-049",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-050",
+      "name": "Yara-050",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -7.656659289998,
+        "y": 28.88466938756,
+        "z": 28.83576789243
+      },
+      "redshift": 3.104846064029,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 7835703450.0,
+        "star_formation_rate_msun_yr": 119.4,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.7066295556833,
+        "glow": false,
+        "label": "Yara-050",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-051",
+      "name": "Zephyr-051",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -5.534747608198,
+        "y": 9.562717368014,
+        "z": -4.275974867978
+      },
+      "redshift": 3.083802066024,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 134929894836.0,
+        "star_formation_rate_msun_yr": 857.0,
+        "morphology": "compact"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.815611793695,
+        "glow": false,
+        "label": "Zephyr-051",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-052",
+      "name": "Aethon-052",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 14.04582328057,
+        "y": 33.48200458781,
+        "z": -21.72106599079
+      },
+      "redshift": 3.124076275366,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 1333031280.0,
+        "star_formation_rate_msun_yr": 89.7,
+        "morphology": "compact"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.9440234126004,
+        "glow": false,
+        "label": "Aethon-052",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-053",
+      "name": "Borealis-053",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -4.594375901088,
+        "y": 5.159827927862,
+        "z": -1.305642854338
+      },
+      "redshift": 3.10104683064,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 52436497715.0,
+        "star_formation_rate_msun_yr": 7.1,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.987791687308,
+        "glow": false,
+        "label": "Borealis-053",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-054",
+      "name": "Calyx-054",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 16.98100117754,
+        "y": 16.16854325237,
+        "z": -2.618522678986
+      },
+      "redshift": 3.115000195741,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 38992524088.0,
+        "star_formation_rate_msun_yr": 49.0,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.8387577615224,
+        "glow": false,
+        "label": "Calyx-054",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-055",
+      "name": "Dione-055",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 27.01640340297,
+        "y": 15.94753949471,
+        "z": -25.53735568985
+      },
+      "redshift": 3.071837383106,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 7751711497.0,
+        "star_formation_rate_msun_yr": 20.7,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.7831682175962,
+        "glow": false,
+        "label": "Dione-055",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-056",
+      "name": "Elara-056",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -8.658885112529,
+        "y": 1.169174506979,
+        "z": 1.815758468776
+      },
+      "redshift": 3.105798514733,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 123707361192.0,
+        "star_formation_rate_msun_yr": 33.8,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.6874754613045,
+        "glow": false,
+        "label": "Elara-056",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-057",
+      "name": "Ferox-057",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 9.975438365921,
+        "y": 20.70023476466,
+        "z": 3.952727751352
+      },
+      "redshift": 3.106294502903,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 25560153475.0,
+        "star_formation_rate_msun_yr": 14.0,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.9740865110931,
+        "glow": false,
+        "label": "Ferox-057",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-058",
+      "name": "Gaius-058",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 30.07935520905,
+        "y": 14.77775858033,
+        "z": -21.71748549606
+      },
+      "redshift": 3.100026308232,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 1802165968.0,
+        "star_formation_rate_msun_yr": 9.6,
+        "morphology": "compact"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.8717393793595,
+        "glow": false,
+        "label": "Gaius-058",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-059",
+      "name": "Helios-059",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -8.971050281177,
+        "y": 30.68142581594,
+        "z": 27.42025046481
+      },
+      "redshift": 3.111860534743,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 3252645100.0,
+        "star_formation_rate_msun_yr": 133.0,
+        "morphology": "compact"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.4100057802182,
+        "glow": false,
+        "label": "Helios-059",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-060",
+      "name": "Ionis-060",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 13.5074184861,
+        "y": 26.85627981603,
+        "z": 37.3207479279
+      },
+      "redshift": 3.109078294036,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 11167310745.0,
+        "star_formation_rate_msun_yr": 135.1,
+        "morphology": "compact"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.9699005939157,
+        "glow": false,
+        "label": "Ionis-060",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-061",
+      "name": "Juno-061",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -5.629412196319,
+        "y": 36.26990286493,
+        "z": 17.47864156222
+      },
+      "redshift": 3.105219588824,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 59353614770.0,
+        "star_formation_rate_msun_yr": 194.1,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.7153812430099,
+        "glow": false,
+        "label": "Juno-061",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-062",
+      "name": "Kaelen-062",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 12.50667715293,
+        "y": 25.89226173765,
+        "z": 38.86907891174
+      },
+      "redshift": 3.097532188897,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 765218477.0,
+        "star_formation_rate_msun_yr": 20.3,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.8059267549839,
+        "glow": false,
+        "label": "Kaelen-062",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-063",
+      "name": "Lyra-063",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -8.39522005868,
+        "y": -2.842927933133,
+        "z": -0.2089267336541
+      },
+      "redshift": 3.095099187347,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 879146542.0,
+        "star_formation_rate_msun_yr": 3.7,
+        "morphology": "compact"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.866265340201,
+        "glow": false,
+        "label": "Lyra-063",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-064",
+      "name": "Mira-064",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -7.561303270098,
+        "y": 1.307966321934,
+        "z": -4.919192525989
+      },
+      "redshift": 3.103270785828,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 122430796409.0,
+        "star_formation_rate_msun_yr": 56.4,
+        "morphology": "compact"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.5796026787716,
+        "glow": false,
+        "label": "Mira-064",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-065",
+      "name": "Nyx-065",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 1.331725913924,
+        "y": 32.53524001225,
+        "z": 10.62906603821
+      },
+      "redshift": 3.092170659283,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 37146895517.0,
+        "star_formation_rate_msun_yr": 19.3,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.5510158874214,
+        "glow": false,
+        "label": "Nyx-065",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-066",
+      "name": "Oriel-066",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 18.94249005513,
+        "y": 31.68982197429,
+        "z": -22.29865791337
+      },
+      "redshift": 3.086283202654,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 202160556035.0,
+        "star_formation_rate_msun_yr": 463.1,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.786067291877,
+        "glow": false,
+        "label": "Oriel-066",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-067",
+      "name": "Pallas-067",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -4.82936178281,
+        "y": 34.60230717024,
+        "z": 21.25726246042
+      },
+      "redshift": 3.090019686095,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 3631202269.0,
+        "star_formation_rate_msun_yr": 780.0,
+        "morphology": "compact"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.5341537645271,
+        "glow": false,
+        "label": "Pallas-067",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-068",
+      "name": "Quorra-068",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -4.66539890093,
+        "y": 0.08227012277983,
+        "z": -0.3419683077262
+      },
+      "redshift": 3.098422721212,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 681374802.0,
+        "star_formation_rate_msun_yr": 639.9,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.794859868512,
+        "glow": false,
+        "label": "Quorra-068",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-069",
+      "name": "Rhea-069",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -5.668611823883,
+        "y": 5.747137199582,
+        "z": -2.292589845628
+      },
+      "redshift": 3.109118148009,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 15270888793.0,
+        "star_formation_rate_msun_yr": 29.8,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.3236385264442,
+        "glow": false,
+        "label": "Rhea-069",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-070",
+      "name": "Selene-070",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 30.93877112323,
+        "y": 17.31964462749,
+        "z": -23.05340118913
+      },
+      "redshift": 3.086963466662,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 23456706576.0,
+        "star_formation_rate_msun_yr": 27.8,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.8080471376855,
+        "glow": false,
+        "label": "Selene-070",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-071",
+      "name": "Theron-071",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -7.844187980198,
+        "y": 29.79440191658,
+        "z": 28.40786200429
+      },
+      "redshift": 3.101257184307,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 7108065666.0,
+        "star_formation_rate_msun_yr": 905.8,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.806949721792,
+        "glow": false,
+        "label": "Theron-071",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-072",
+      "name": "Umbra-072",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 7.390644430001,
+        "y": 24.10401911563,
+        "z": 5.809656786623
+      },
+      "redshift": 3.11223601966,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 1454228002.0,
+        "star_formation_rate_msun_yr": 50.1,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.5370834521533,
+        "glow": false,
+        "label": "Umbra-072",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-073",
+      "name": "Vesta-073",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 3.558963103529,
+        "y": 35.0657769703,
+        "z": 26.93765869396
+      },
+      "redshift": 3.089367568767,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 84774433700.0,
+        "star_formation_rate_msun_yr": 164.8,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.6109110582007,
+        "glow": false,
+        "label": "Vesta-073",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-074",
+      "name": "Wren-074",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -1.767676832045,
+        "y": 6.179231636864,
+        "z": -1.618087795919
+      },
+      "redshift": 3.105448290517,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 26741032716.0,
+        "star_formation_rate_msun_yr": 3.2,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.9433066347319,
+        "glow": false,
+        "label": "Wren-074",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-075",
+      "name": "Xanthe-075",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -1.432090134467,
+        "y": 0.5395789007954,
+        "z": -2.02882424975
+      },
+      "redshift": 3.106760862493,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 377258529.0,
+        "star_formation_rate_msun_yr": 280.2,
+        "morphology": "compact"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.4245478882816,
+        "glow": false,
+        "label": "Xanthe-075",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-076",
+      "name": "Yara-076",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 1.05511012682,
+        "y": 8.677492707066,
+        "z": -1.374563720018
+      },
+      "redshift": 3.07784534775,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 41070106965.0,
+        "star_formation_rate_msun_yr": 209.7,
+        "morphology": "compact"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.6561396134787,
+        "glow": false,
+        "label": "Yara-076",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-077",
+      "name": "Zephyr-077",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 12.26286213092,
+        "y": 28.38460759693,
+        "z": -17.89594285278
+      },
+      "redshift": 3.093699975754,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 1310133616.0,
+        "star_formation_rate_msun_yr": 295.1,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.5054954664331,
+        "glow": false,
+        "label": "Zephyr-077",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-078",
+      "name": "Aethon-078",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": 3.79780046635,
+        "y": 10.66670630638,
+        "z": -1.0917745951
+      },
+      "redshift": 3.089134922642,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 55575033490.0,
+        "star_formation_rate_msun_yr": 116.6,
+        "morphology": "irregular"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.5965306137375,
+        "glow": false,
+        "label": "Aethon-078",
+        "extras": {}
+      },
+      "relationships": []
+    },
+    {
+      "id": "gal-079",
+      "name": "Borealis-079",
+      "type": "galaxy",
+      "position_mpc": {
+        "x": -8.13824005356,
+        "y": 1.863737437966,
+        "z": -0.0791331432556
+      },
+      "redshift": 3.091690088367,
+      "description": "Young galaxy along cosmic web at z≈3.1",
+      "properties": {
+        "stellar_mass_msun": 7342761322.0,
+        "star_formation_rate_msun_yr": 17.9,
+        "morphology": "proto-spiral"
+      },
+      "visual": {
+        "color": "#6688ff",
+        "emissive": true,
+        "opacity": 1.0,
+        "scale": 0.3075056578252,
+        "glow": false,
+        "label": "Borealis-079",
+        "extras": {}
+      },
+      "relationships": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "node-000",
+      "position_mpc": {
+        "x": -6.20531616675,
+        "y": 0.7986722383792,
+        "z": -1.678412801911
+      },
+      "density": 2.4192,
+      "node_class": "protocluster_core"
+    },
+    {
+      "id": "node-001",
+      "position_mpc": {
+        "x": 25.98865989061,
+        "y": -14.58361466797,
+        "z": 27.78864281415
+      },
+      "density": 0.1,
+      "node_class": "void_boundary"
+    },
+    {
+      "id": "node-002",
+      "position_mpc": {
+        "x": 25.90263986373,
+        "y": -24.43810984669,
+        "z": 17.26103327621
+      },
+      "density": 0.1,
+      "node_class": "void_boundary"
+    },
+    {
+      "id": "node-003",
+      "position_mpc": {
+        "x": -3.024291175535,
+        "y": 38.79014557847,
+        "z": 14.20546992252
+      },
+      "density": 0.4905,
+      "node_class": "void_boundary"
+    },
+    {
+      "id": "node-004",
+      "position_mpc": {
+        "x": 10.12008382338,
+        "y": 31.96277228249,
+        "z": -25.46828261048
+      },
+      "density": 0.1,
+      "node_class": "void_boundary"
+    },
+    {
+      "id": "node-005",
+      "position_mpc": {
+        "x": 22.07177463978,
+        "y": 32.22336732973,
+        "z": -19.96150239132
+      },
+      "density": 0.1,
+      "node_class": "void_boundary"
+    },
+    {
+      "id": "node-006",
+      "position_mpc": {
+        "x": -6.698876350229,
+        "y": 28.00539531382,
+        "z": 29.18522148744
+      },
+      "density": 0.1663,
+      "node_class": "void_boundary"
+    },
+    {
+      "id": "node-007",
+      "position_mpc": {
+        "x": 13.14408321129,
+        "y": 15.25343291398,
+        "z": 1.226347611315
+      },
+      "density": 0.2554,
+      "node_class": "filament_intersection"
+    },
+    {
+      "id": "node-008",
+      "position_mpc": {
+        "x": 32.06299936262,
+        "y": 10.38794385312,
+        "z": -22.95490485567
+      },
+      "density": 0.1,
+      "node_class": "void_boundary"
+    },
+    {
+      "id": "node-009",
+      "position_mpc": {
+        "x": 14.62347139644,
+        "y": 26.21587225424,
+        "z": 38.54399631729
+      },
+      "density": 0.1,
+      "node_class": "void_boundary"
+    },
+    {
+      "id": "node-010",
+      "position_mpc": {
+        "x": -17.49984337604,
+        "y": -14.16412981822,
+        "z": 27.12170362847
+      },
+      "density": 0.1764,
+      "node_class": "void_boundary"
+    },
+    {
+      "id": "node-011",
+      "position_mpc": {
+        "x": -10.34794396697,
+        "y": 30.80438124867,
+        "z": 27.32029043508
+      },
+      "density": 0.1,
+      "node_class": "void_boundary"
+    }
+  ],
+  "filaments": [
+    {
+      "id": "fil-000",
+      "start_node_id": "node-006",
+      "end_node_id": "node-011",
+      "control_points_mpc": [
+        {
+          "x": -9.303080863008,
+          "y": 28.5460569524,
+          "z": 26.53300053378
+        },
+        {
+          "x": -7.11445229663,
+          "y": 29.18078528538,
+          "z": 28.52199399184
+        },
+        {
+          "x": -11.29677306551,
+          "y": 29.00046549681,
+          "z": 26.60819858254
+        }
+      ],
+      "density": 0.1331,
+      "radius_mpc": 0.421,
+      "galaxy_count_hint": 8
+    },
+    {
+      "id": "fil-001",
+      "start_node_id": "node-004",
+      "end_node_id": "node-005",
+      "control_points_mpc": [
+        {
+          "x": 17.31216119759,
+          "y": 31.6028785177,
+          "z": -21.2340498542
+        }
+      ],
+      "density": 0.1,
+      "radius_mpc": 0.677,
+      "galaxy_count_hint": 12
+    },
+    {
+      "id": "fil-002",
+      "start_node_id": "node-001",
+      "end_node_id": "node-002",
+      "control_points_mpc": [
+        {
+          "x": 25.57539947161,
+          "y": -18.05345045806,
+          "z": 25.5795965902
+        },
+        {
+          "x": 25.78563553382,
+          "y": -17.03743989292,
+          "z": 22.42643041902
+        },
+        {
+          "x": 28.08814431594,
+          "y": -21.71497221163,
+          "z": 18.16002288055
+        }
+      ],
+      "density": 0.1,
+      "radius_mpc": 0.482,
+      "galaxy_count_hint": 12
+    },
+    {
+      "id": "fil-003",
+      "start_node_id": "node-003",
+      "end_node_id": "node-011",
+      "control_points_mpc": [
+        {
+          "x": -6.358051421798,
+          "y": 34.82068765137,
+          "z": 18.92896584258
+        },
+        {
+          "x": -6.183167899567,
+          "y": 28.86599938189,
+          "z": 24.96535016513
+        }
+      ],
+      "density": 0.2953,
+      "radius_mpc": 0.311,
+      "galaxy_count_hint": 11
+    },
+    {
+      "id": "fil-004",
+      "start_node_id": "node-003",
+      "end_node_id": "node-006",
+      "control_points_mpc": [
+        {
+          "x": -7.077342763718,
+          "y": 35.3929641399,
+          "z": 18.59676939036
+        }
+      ],
+      "density": 0.3284,
+      "radius_mpc": 0.586,
+      "galaxy_count_hint": 7
+    },
+    {
+      "id": "fil-005",
+      "start_node_id": "node-006",
+      "end_node_id": "node-009",
+      "control_points_mpc": [
+        {
+          "x": -0.01682449222423,
+          "y": 27.6346821873,
+          "z": 33.28393463221
+        },
+        {
+          "x": 5.77578335256,
+          "y": 27.73463315882,
+          "z": 34.46226449534
+        },
+        {
+          "x": 10.04728085125,
+          "y": 26.97985661122,
+          "z": 35.70020554426
+        }
+      ],
+      "density": 0.1331,
+      "radius_mpc": 0.655,
+      "galaxy_count_hint": 7
+    },
+    {
+      "id": "fil-006",
+      "start_node_id": "node-005",
+      "end_node_id": "node-008",
+      "control_points_mpc": [
+        {
+          "x": 29.30397072343,
+          "y": 21.79879683228,
+          "z": -21.37869083191
+        }
+      ],
+      "density": 0.1,
+      "radius_mpc": 0.445,
+      "galaxy_count_hint": 9
+    },
+    {
+      "id": "fil-007",
+      "start_node_id": "node-000",
+      "end_node_id": "node-007",
+      "control_points_mpc": [
+        {
+          "x": 1.488431821734,
+          "y": 10.18544198868,
+          "z": 1.924976642231
+        }
+      ],
+      "density": 1.3373,
+      "radius_mpc": 0.48,
+      "galaxy_count_hint": 7
+    },
+    {
+      "id": "fil-008",
+      "start_node_id": "node-009",
+      "end_node_id": "node-011",
+      "control_points_mpc": [
+        {
+          "x": 2.087172502046,
+          "y": 27.42901482743,
+          "z": 31.61599219765
+        }
+      ],
+      "density": 0.1,
+      "radius_mpc": 0.573,
+      "galaxy_count_hint": 2
+    },
+    {
+      "id": "fil-009",
+      "start_node_id": "node-005",
+      "end_node_id": "node-007",
+      "control_points_mpc": [
+        {
+          "x": 19.08349034255,
+          "y": 28.8755320782,
+          "z": -12.54633234409
+        },
+        {
+          "x": 18.04607045571,
+          "y": 22.29609754128,
+          "z": -8.140916112115
+        },
+        {
+          "x": 18.67057344308,
+          "y": 19.45188709638,
+          "z": -3.747387235986
+        }
+      ],
+      "density": 0.1777,
+      "radius_mpc": 0.427,
+      "galaxy_count_hint": 10
+    },
+    {
+      "id": "fil-010",
+      "start_node_id": "node-004",
+      "end_node_id": "node-008",
+      "control_points_mpc": [
+        {
+          "x": 16.39619542018,
+          "y": 22.69782637412,
+          "z": -24.63520427844
+        },
+        {
+          "x": 24.55262771891,
+          "y": 19.45288100882,
+          "z": -19.99097426212
+        }
+      ],
+      "density": 0.1,
+      "radius_mpc": 0.508,
+      "galaxy_count_hint": 12
+    },
+    {
+      "id": "fil-011",
+      "start_node_id": "node-007",
+      "end_node_id": "node-008",
+      "control_points_mpc": [
+        {
+          "x": 18.62955746585,
+          "y": 15.36269107636,
+          "z": -5.470347633582
+        },
+        {
+          "x": 20.97970894939,
+          "y": 15.36548472059,
+          "z": -13.25638995698
+        },
+        {
+          "x": 26.24176150947,
+          "y": 15.27916149101,
+          "z": -18.65261692778
+        }
+      ],
+      "density": 0.1777,
+      "radius_mpc": 0.773,
+      "galaxy_count_hint": 2
+    },
+    {
+      "id": "fil-012",
+      "start_node_id": "node-003",
+      "end_node_id": "node-007",
+      "control_points_mpc": [
+        {
+          "x": 2.356375772682,
+          "y": 34.4616193069,
+          "z": 12.21306145691
+        },
+        {
+          "x": 8.017456386038,
+          "y": 29.61046175583,
+          "z": 9.17297130534
+        },
+        {
+          "x": 7.753974311885,
+          "y": 21.84672826729,
+          "z": 4.57926188272
+        }
+      ],
+      "density": 0.373,
+      "radius_mpc": 0.212,
+      "galaxy_count_hint": 5
+    },
+    {
+      "id": "fil-013",
+      "start_node_id": "node-004",
+      "end_node_id": "node-007",
+      "control_points_mpc": [
+        {
+          "x": 11.74748235521,
+          "y": 28.74052927339,
+          "z": -17.54266283774
+        },
+        {
+          "x": 13.31350745796,
+          "y": 19.28340135487,
+          "z": -9.087434632352
+        }
+      ],
+      "density": 0.1777,
+      "radius_mpc": 0.783,
+      "galaxy_count_hint": 11
+    },
+    {
+      "id": "fil-014",
+      "start_node_id": "node-003",
+      "end_node_id": "node-009",
+      "control_points_mpc": [
+        {
+          "x": 1.022025380942,
+          "y": 33.41548838404,
+          "z": 21.65648782701
+        },
+        {
+          "x": 9.609906598795,
+          "y": 30.52135618827,
+          "z": 33.00246857697
+        }
+      ],
+      "density": 0.2953,
+      "radius_mpc": 0.781,
+      "galaxy_count_hint": 9
+    },
+    {
+      "id": "fil-015",
+      "start_node_id": "node-000",
+      "end_node_id": "node-010",
+      "control_points_mpc": [
+        {
+          "x": -8.760505360124,
+          "y": -4.14309070066,
+          "z": 7.630706888576
+        },
+        {
+          "x": -14.14357816237,
+          "y": -9.409384449601,
+          "z": 10.46369714245
+        },
+        {
+          "x": -14.08554425334,
+          "y": -10.7659868355,
+          "z": 21.72993890813
+        }
+      ],
+      "density": 1.2978,
+      "radius_mpc": 0.562,
+      "galaxy_count_hint": 8
+    }
+  ],
+  "metadata": {
+    "schema_version": "0.1.0",
+    "generator": "universe",
+    "description": "A high-redshift protocluster scene at z≈3.1 containing cosmic web structure, a luminous Lyman-alpha blob, a quasar/black-hole system, young galaxies, and a magnetar.",
+    "scientific_caveats": [
+      "Positions use simplified random placement, not N-body simulation.",
+      "Galaxy properties are order-of-magnitude estimates, not catalog-derived.",
+      "Cosmic web topology is a proximity graph, not a Delaunay/Voronoi tessellation.",
+      "Redshift perturbations are cosmetic, not from peculiar velocities.",
+      "Lyman-alpha blob luminosity is representative, not radiative-transfer modeled."
+    ],
+    "scene_class": "deep_field",
+    "recommended_camera_target_object_id": "lab-001",
+    "recommended_initial_signal_mode": "visible_light",
+    "featured_object_ids": [
+      "lab-001",
+      "qso-001",
+      "bh-001",
+      "mag-001",
+      "gal-068",
+      "spec-now-anomaly-001"
+    ],
+    "teaching_summary": "Scene 001 is a deep-field protocluster: use signal modes to stress different physics (radio jets, X-ray accretion, weak lensing structure). LAB rendering is a false-color placeholder, not a radiative-transfer volume.",
+    "scale_description": "Comoving positions in Mpc; Godot normalizes by scene size_mpc for navigation."
+  },
+  "visual_modes": [
+    "beauty",
+    "science",
+    "lyman_alpha",
+    "xray",
+    "radio",
+    "density",
+    "cmb"
+  ],
+  "_units": {
+    "position": "comoving Mpc (cMpc)",
+    "size": "comoving kpc (ckpc) unless noted",
+    "mass": "solar masses (M☉)",
+    "luminosity": "erg/s or solar luminosities (L☉)",
+    "redshift": "dimensionless z",
+    "coordinate_system": "right-handed Cartesian"
+  }
+}

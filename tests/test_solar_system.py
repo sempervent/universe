@@ -70,3 +70,16 @@ class TestSolarSystemScene:
         scene = generate_solar_system()
         assert scene.metadata.scene_class == "solar_system"
         assert scene.metadata.recommended_camera_target_object_id == "sun"
+
+    def test_earth_and_moon_are_near_one_au(self):
+        from universe.procedural.solar_system import AU_TO_MPC
+
+        scene = generate_solar_system()
+        by_id = {o.id: o for o in scene.objects}
+        earth = by_id["obs-earth"].position_mpc
+        moon = by_id["moon"].position_mpc
+        earth_au = (earth.x**2 + earth.z**2) ** 0.5 / AU_TO_MPC
+        moon_au = (moon.x**2 + moon.z**2) ** 0.5 / AU_TO_MPC
+        assert abs(earth_au - 1.0) < 1e-9
+        assert abs(moon_au - 1.00257) < 1e-9
+        assert earth.x**2 + earth.z**2 < 1e-20  # cMpc, not raw AU

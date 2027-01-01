@@ -1,0 +1,25 @@
+site_name: universe
+site_description: >-
+  Engine-agnostic cosmic scene data, Three.js browser previews, and a
+  telescope-discovery game prototype — with explicit science vs fiction boundaries.
+site_url: https://sempervent.github.io/universe/
+repo_url: https://github.com/sempervent/universe
+repo_name: sempervent/universe
+edit_uri: edit/main/docs/
+
+theme:
+  name: mkdocs
+
+nav:
+  - Home: index.md
+  - Portfolio exhibit: portfolio/exhibit.md
+  - Science vs game fiction: portfolio/science-vs-fiction.md
+  - Scene generation workflow: portfolio/scene-generation.md
+  - Discovery loop (local): portfolio/discovery-loop.md
+  - GitHub Pages: portfolio/deployment.md
+  - Architecture: architecture.md
+  - Science model: science-model.md
+  - Game design: game-design.md
+
+plugins:
+  - search

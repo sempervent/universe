@@ -6,6 +6,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from universe.export.canonical_json import dumps_canonical
 from universe.models import SceneRegion
 from universe.preview.static_html import render_preview_html
 from universe.units import UNIT_CONVENTIONS
@@ -26,7 +27,7 @@ def export_scene(scene: SceneRegion, out_dir: str | Path) -> dict[str, Path]:
     scene_dict = json.loads(scene.model_dump_json())
     scene_dict["_units"] = UNIT_CONVENTIONS
 
-    scene_path.write_text(json.dumps(scene_dict, indent=2), encoding="utf-8")
+    scene_path.write_text(dumps_canonical(scene_dict, indent=2), encoding="utf-8")
     summary_path.write_text(_build_summary(scene), encoding="utf-8")
     preview_path.write_text(render_preview_html(scene), encoding="utf-8")
 

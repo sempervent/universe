@@ -93,6 +93,6 @@ This repository does **not** run Unreal in CI. After pulling changes, open the p
 
 ## See also
 
-- [`frontends/unreal/README.md`](../frontends/unreal/README.md) — quickstart + checklist
-- [`frontends/unreal/Docs/unreal-scene-import.md`](../frontends/unreal/Docs/unreal-scene-import.md)
+- [`frontends/unreal/README.md`](https://github.com/sempervent/universe/blob/main/frontends/unreal/README.md) — quickstart + checklist
+- [`frontends/unreal/Docs/unreal-scene-import.md`](https://github.com/sempervent/universe/blob/main/frontends/unreal/Docs/unreal-scene-import.md)
 - [`docs/import-planning.md`](import-planning.md)
