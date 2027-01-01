@@ -4,7 +4,7 @@ The public exhibit is **fully static**: HTML + CDN Three.js + inline JSON. There
 
 Solar-system `scene.json` stores positions in cMpc (AU × conversion). The browser preview maps those coordinates with the same log-radial AU layout as the Godot scene map so the Sun, planets, and moons are visible. Moon markers may be offset in display space; the JSON distances stay physical.
 
-## Hosted paths (when Pages is enabled)
+## Hosted paths
 
 | URL (under project site) | Artifact |
 |--------------------------|----------|
