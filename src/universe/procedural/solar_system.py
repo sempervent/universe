@@ -21,6 +21,11 @@ from universe.models import (
 )
 
 AU_TO_MPC: float = 4.848e-12
+# Representative Earth orbital radius. Observatory and Moon are placed
+# relative to Earth; the Sun remains at the origin.
+EARTH_AU: float = 1.0
+EARTH_ANGLE_DEG: float = 90.0
+MOON_AU_FROM_EARTH: float = 0.00257
 
 
 def _au_pos(au: float, angle_deg: float = 0.0) -> Vector3:
@@ -39,16 +44,20 @@ def generate_solar_system(seed: str = "local-sky") -> SceneRegion:
     """Generate a starter solar system scene."""
     objects: list[CosmicObject] = []
 
-    # Observatory / Earth origin
+    # Observatory on Earth (1 AU from the Sun). Positions stay in cMpc.
     objects.append(
         CosmicObject(
             id="obs-earth",
             name="Earth Observatory",
             type=ObjectType.OBSERVATORY,
-            position_mpc=Vector3(x=0, y=0, z=0),
+            position_mpc=_au_pos(EARTH_AU, EARTH_ANGLE_DEG),
             redshift=0.0,
             description="The player's starting observation point on Earth.",
-            properties={"type": "ground_observatory", "altitude_m": 2400},
+            properties={
+                "type": "ground_observatory",
+                "altitude_m": 2400,
+                "distance_au": EARTH_AU,
+            },
             visual=VisualHints(color="#4488ff", scale=0.1, label="Earth Observatory"),
         )
     )
@@ -82,13 +91,13 @@ def generate_solar_system(seed: str = "local-sky") -> SceneRegion:
             id="moon",
             name="Moon",
             type=ObjectType.MOON,
-            position_mpc=_au_pos(0.00257, 15),
+            position_mpc=_au_pos(EARTH_AU + MOON_AU_FROM_EARTH, EARTH_ANGLE_DEG),
             redshift=0.0,
             description="Earth's natural satellite. ~384,400 km away.",
             properties={
                 "parent": "Earth",
                 "apparent_magnitude": -12.7,
-                "distance_au": 0.00257,
+                "distance_au": MOON_AU_FROM_EARTH,
                 "angular_size_arcsec": 1870,
                 "orbital_period_days": 27.3,
                 "discovery_difficulty": 0,
@@ -233,7 +242,9 @@ def generate_solar_system(seed: str = "local-sky") -> SceneRegion:
                 "before deep-field campaigns."
             ),
             scale_description=(
-                "Distances stored as Mpc (AU × conversion); Godot uses a log-radial layout."
+                "Distances stored as Mpc (AU × conversion). "
+                "Browser and Godot previews use a log-radial AU layout; "
+                "moon markers may be offset in display space so they remain visible."
             ),
         ),
         visual_modes=[m.value for m in VisualMode],

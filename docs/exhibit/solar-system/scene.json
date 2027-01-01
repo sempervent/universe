@@ -10,15 +10,16 @@
       "name": "Earth Observatory",
       "type": "observatory",
       "position_mpc": {
-        "x": 0.0,
+        "x": 2.968543841133e-28,
         "y": 0.0,
-        "z": 0.0
+        "z": 4.848e-12
       },
       "redshift": 0.0,
       "description": "The player's starting observation point on Earth.",
       "properties": {
         "type": "ground_observatory",
-        "altitude_m": 2400
+        "altitude_m": 2400,
+        "distance_au": 1.0
       },
       "visual": {
         "color": "#4488ff",
@@ -68,9 +69,9 @@
       "name": "Moon",
       "type": "moon",
       "position_mpc": {
-        "x": 1.203481760303e-14,
+        "x": 2.976172998805e-28,
         "y": 0.0,
-        "z": 3.224719657789e-15
+        "z": 4.86045936e-12
       },
       "redshift": 0.0,
       "description": "Earth's natural satellite. ~384,400 km away.",
@@ -488,7 +489,7 @@
     "recommended_initial_signal_mode": "",
     "featured_object_ids": [],
     "teaching_summary": "Local solar system tutorial sky: survey bright planets and moons before deep-field campaigns.",
-    "scale_description": "Distances stored as Mpc (AU × conversion); Godot uses a log-radial layout."
+    "scale_description": "Distances stored as Mpc (AU × conversion). Browser and Godot previews use a log-radial AU layout; moon markers may be offset in display space so they remain visible."
   },
   "visual_modes": [
     "beauty",
